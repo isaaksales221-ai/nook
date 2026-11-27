@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nook · Arquitetura e interiores</title>
+  <meta name="description" content="Escritório de arquitetura e interiores: casas novas, reformas e interiores, do estudo do terreno à entrega das chaves.">
+  <meta name="theme-color" content="#0c0b0a">
+  <link rel="icon" href="./marca.svg" type="image/svg+xml">
+  <!-- Primeira pintura: o escuro do hero e o arco da abertura já no lugar, antes de qualquer JS. Se o JS não subir em
+       6 s, a trava cai e a página aparece inteira, sem o 3D. -->
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('reduzido');
+      setTimeout(function () { if (!window.__nookVivo) { d.classList.remove('js'); d.classList.add('sem-3d'); } }, 6000);
+    })();
+  </script>
+  <style>html{color:#f2ede4;background:#0c0b0a}body{margin:0}.abertura{z-index:90;background:#0c0b0a;place-items:center;display:grid;position:fixed;inset:0}.abertura__arco{width:72px;height:auto;display:block;overflow:visible}.abertura__cheio{fill:#e07a4f;opacity:0}.abertura__traco{fill:none;stroke:#f2ede4;stroke-width:2px;stroke-dasharray:1 1;stroke-dashoffset:1px}.abertura__guia{fill:none;stroke:#f2ede4;stroke-opacity:.16;stroke-width:1.2px}.js .entra{opacity:0}.sem-3d .abertura{display:none}html:not(.assentou) *,html:not(.assentou) :before,html:not(.assentou) :after{transition:none!important}</style>
+  <script type="module" crossorigin src="./assets/index-Bg53fLlM.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DIMMeWsc.css">
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <!-- Abertura: o arco da marca é desenhado a traço, como num croqui de arquiteto (as linhas passam um pouco dos cantos),
+     conforme a maquete baixa (download de verdade). Pronto, ele se enche da cor do projeto e o palco WebGL desenha o
+     mesmo arco no mesmo lugar: a casa nasce dentro dele como croqui enquanto ele abre, e a obra sobe por cima. -->
+<div class="abertura" aria-hidden="true">
+  <svg class="abertura__arco" viewBox="0 0 100 118">
+    <path class="abertura__cheio" d="M0 118V50A50 50 0 0 1 100 50V118Z"/>
+    <path class="abertura__guia" d="M0 127V50A50 50 0 0 1 100 50V127M-9 118H109"/>
+    <path class="abertura__traco" pathLength="1" d="M0 127V50A50 50 0 0 1 100 50V127"/>
+    <path class="abertura__traco" pathLength="1" d="M-9 118H109"/>
+  </svg>
+</div>
+
+
+  <header class="topo entra">
+  <a class="topo__marca" href="#projetos" aria-label="Nook, início">
+    <svg class="topo__arco" viewBox="0 0 100 118" aria-hidden="true"><path d="M0 118V50A50 50 0 0 1 100 50V118Z"/></svg>
+    <span class="topo__nome">nook</span>
+  </a>
+  <nav class="topo__nav" aria-label="Seções">
+    <a href="#projetos">Projetos</a>
+    <a href="#escritorio">Escritório</a>
+    <a href="#servicos">Serviços</a>
+    <a href="#processo">Processo</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <a class="topo__botao" href="#contato"><span>Agendar conversa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+</header>
+
+
+  <div class="palco" aria-hidden="true">
+    <canvas class="palco__gl"></canvas>
+    <div class="palco__arco"></div>
+  </div>
+
+  <main id="conteudo">
+    <!-- Hero: a maquete do projeto atual vive no palco fixo (canvas atrás do texto), sobre as ondas de cor. O texto fica
+     preso na tela enquanto a rolagem junta as ondas no arco cheio. -->
+<section class="hero" id="projetos" data-cena aria-labelledby="hero-titulo">
+  <div class="hero__tela">
+    <h1 class="hero__titulo revela" id="hero-titulo">
+      <span class="linha"><span>Projetamos</span></span>
+      <span class="linha"><span>o seu lugar</span></span>
+    </h1>
+    <div class="hero__lado">
+      <h2 class="hero__sub entra">Escritório de arquitetura e&nbsp;interiores</h2>
+      <p class="hero__texto entra">Projetamos casas, reformas e interiores a partir do terreno e da rotina de quem vai morar. Do primeiro croqui à entrega das chaves, a obra fica com a gente.</p>
+      <a class="hero__botao entra" href="#contato"><span>Agendar uma conversa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+    </div>
+    <p class="hero__atual" aria-live="polite"><span class="hero__atual-nome">Casa Flamboyant</span>, <span class="hero__atual-tipo">casa com pátio</span></p>
+    <div class="hero__trocar entra">
+      <button class="hero__seta" type="button" data-passo="-1" aria-label="Projeto anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg></button>
+      <button class="hero__seta" type="button" data-passo="1" aria-label="Próximo projeto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Escritório: cena presa. A maquete assenta no arco cheio, no meio; os quatro blocos de texto entram por marco. -->
+<section class="escritorio" id="escritorio" data-cena aria-labelledby="escritorio-titulo">
+  <div class="escritorio__tela">
+    <span class="escritorio__fio escritorio__fio--esq" aria-hidden="true"></span>
+    <span class="escritorio__fio escritorio__fio--dir" aria-hidden="true"></span>
+    <h2 class="escritorio__titulo revela" id="escritorio-titulo">
+      <span class="linha"><span>Um escritório</span></span>
+      <span class="linha"><span>que começa</span></span>
+      <span class="linha"><span>pelo terreno</span></span>
+    </h2>
+    <div class="escritorio__bloco escritorio__bloco--cima revela">
+      <h3><span class="linha"><span>Projeto completo</span></span></h3>
+      <p>Arquitetura, interiores e paisagismo num projeto só, com a mesma equipe do estudo à obra.</p>
+    </div>
+    <div class="escritorio__bloco escritorio__bloco--baixo revela">
+      <h3><span class="linha"><span>Do croqui à chave</span></span></h3>
+      <p>Você acompanha cada etapa na maquete 3D e visita a obra com a gente toda semana.</p>
+    </div>
+    <p class="escritorio__frase revela">
+      <span class="linha"><span>Casas para</span></span>
+      <span class="linha"><span>morar bem</span></span>
+      <span class="linha"><span>a vida toda</span></span>
+    </p>
+    <button class="escritorio__proximo revela" type="button" data-passo="1"><span>Próximo projeto</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button>
+  </div>
+</section>
+
+
+    <!-- Serviços: cena presa na página creme, com a luz de uma janela na parede. O arco do palco (canvas fixo) mostra o céu
+     e uma maquete branca por serviço; as setas trocam o serviço, o texto e a maquete. -->
+<section class="servicos cena" id="servicos" data-cena data-tom="claro" aria-labelledby="servicos-titulo">
+  <div class="servicos__fundo" aria-hidden="true"><span class="servicos__luz"></span></div>
+  <div class="cena__tela servicos__tela">
+    <h2 class="cena__titulo revela" id="servicos-titulo"><span class="linha"><span>Serviços</span></span></h2>
+    <div class="carrossel" data-carrossel="servicos" role="group" aria-roledescription="carrossel" aria-label="Serviços do escritório">
+      <button class="seta seta--ant" type="button" data-passo="-1" aria-label="Serviço anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg></button>
+      <button class="seta seta--prox" type="button" data-passo="1" aria-label="Próximo serviço"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button>
+      <div class="carrossel__item is-ativo" role="group" aria-roledescription="item" aria-label="1 de 3">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Arquitetura</span></span></h3>
+          <p class="carrossel__sub">Casas novas e reformas</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Do terreno à obra</p>
+          <p>Estudo do terreno, implantação, projeto legal e executivo. A casa nasce da topografia, do sol e da rotina de quem vai morar.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="2 de 3">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Interiores</span></span></h3>
+          <p class="carrossel__sub">Casas prontas e apartamentos</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Marcenaria e luz</p>
+          <p>Layout, marcenaria, iluminação, revestimentos e mobiliário, desenhados junto com a arquitetura ou para a casa que você já tem.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="3 de 3">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Paisagismo</span></span></h3>
+          <p class="carrossel__sub">Jardins e áreas externas</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Jardim, piscina e deck</p>
+          <p>Espécies nativas, piscina, deck e caminhos, pensados para o clima do terreno e para crescer bem com pouca manutenção.</p>
+        </div>
+      </div>
+    </div>
+    <a class="barra" href="#contato"><span>Pedir uma proposta</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</section>
+
+
+    <!-- Processo: cena na página sálvia, que passa sem prender a rolagem. O miolo do arco vira planta técnica e a maquete
+     do projeto passa pelos quatro desenhos das etapas (croqui, maquete branca, executivo, obra) pelas setas. -->
+<section class="processo cena" id="processo" data-cena data-tom="claro" aria-labelledby="processo-titulo">
+  <div class="cena__tela processo__tela">
+    <h2 class="cena__titulo revela" id="processo-titulo"><span class="linha"><span>Processo</span></span></h2>
+    <div class="carrossel" data-carrossel="processo" role="group" aria-roledescription="carrossel" aria-label="Etapas do projeto">
+      <button class="seta seta--ant" type="button" data-passo="-1" aria-label="Etapa anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5m6-7-7 7 7 7"/></svg></button>
+      <button class="seta seta--prox" type="button" data-passo="1" aria-label="Próxima etapa"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></button>
+      <div class="carrossel__item is-ativo" role="group" aria-roledescription="item" aria-label="1 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Estudo</span></span></h3>
+          <p class="carrossel__sub">De 2 a 3 semanas</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Terreno, programa e croqui</p>
+          <p>Visitamos o terreno, olhamos o sol e os ventos e conversamos sobre a rotina da casa. Saem a implantação e os primeiros croquis.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="2 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Anteprojeto</span></span></h3>
+          <p class="carrossel__sub">De 4 a 6 semanas</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">A casa em maquete 3D</p>
+          <p>A casa ganha volume: plantas, cortes, fachadas e materiais. Você anda por ela na maquete antes do primeiro tijolo e ajusta o que quiser.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="3 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Executivo</span></span></h3>
+          <p class="carrossel__sub">De 6 a 8 semanas</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Cada detalhe desenhado</p>
+          <p>Estrutura, instalações, marcenaria e iluminação desenhadas em detalhe e conferidas com os engenheiros, prontas para orçar e construir.</p>
+        </div>
+      </div>
+      <div class="carrossel__item" role="group" aria-roledescription="item" aria-label="4 de 4">
+        <div class="carrossel__nome revela">
+          <h3><span class="linha"><span>Obra</span></span></h3>
+          <p class="carrossel__sub">Visita toda semana</p>
+        </div>
+        <div class="carrossel__texto revela">
+          <p class="carrossel__rotulo">Até a entrega das chaves</p>
+          <p>Acompanhamos a obra com a construtora, conferimos medidas e acabamentos e entregamos a casa pronta para morar.</p>
+        </div>
+      </div>
+    </div>
+    <a class="barra" href="#diario"><span>Ver uma obra em andamento</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+  </div>
+</section>
+
+
+    <!-- Diário: rolagem comum no branco. Três notas do escritório em alturas desencontradas. -->
+<section class="diario" id="diario" data-tom="claro" aria-labelledby="diario-titulo">
+  <div class="diario__conteudo">
+    <div class="diario__topo">
+      <h2 class="diario__titulo" id="diario-titulo">Diário do escritório</h2>
+      <p class="diario__intro">Notas de obra, de projeto e de material, escritas por quem desenha as casas.</p>
+    </div>
+    <div class="diario__notas">
+      <article class="nota">
+        <a class="nota__link" href="#diario">
+          <div class="nota__foto nota__foto--larga"><img src="./img/diario-obra.webp" alt="Obra de uma casa de concreto aparente, com a laje em balanço ainda escorada" width="1200" height="800" loading="lazy" decoding="async"></div>
+          <p class="nota__rotulo">Obra · outubro de 2025</p>
+          <h3 class="nota__titulo">Como a laje da Casa Araucária fica em balanço</h3>
+          <p class="nota__texto">Quatro metros sem pilar na ponta: uma viga escondida no forro e um pilar recuado seguram a laje. Contamos como foi a concretagem.</p>
+        </a>
+      </article>
+      <article class="nota nota--baixa">
+        <a class="nota__link" href="#diario">
+          <div class="nota__foto nota__foto--alta"><img src="./img/diario-maquete.webp" alt="Maquete branca de papel de uma casa com pátio sobre a mesa do escritório" width="900" height="1125" loading="lazy" decoding="async"></div>
+          <p class="nota__rotulo">Processo · setembro de 2025</p>
+          <h3 class="nota__titulo">A maquete de papel ainda decide o projeto</h3>
+          <p class="nota__texto">Antes do 3D, a casa passa pela mesa do escritório em papel-cartão. É ali que a luz do pátio e o tamanho dos beirais se acertam.</p>
+        </a>
+      </article>
+      <article class="nota">
+        <a class="nota__link" href="#diario">
+          <div class="nota__foto nota__foto--larga"><img src="./img/diario-materiais.webp" alt="Amostras de tijolo, cobogó, madeira, concreto, cal, granito e linho sobre uma mesa" width="1200" height="800" loading="lazy" decoding="async"></div>
+          <p class="nota__rotulo">Materiais · agosto de 2025</p>
+          <h3 class="nota__titulo">Tijolo, madeira e cal na casa com pátio</h3>
+          <p class="nota__texto">Materiais que envelhecem bem e pedem pouca manutenção. Mostramos as amostras que foram aprovadas para a obra da Casa Flamboyant.</p>
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+
+    <!-- Fecho: bloco na cor do projeto à mostra, com a maquete pousada no arco branco (desenhado pelo palco no lugar do
+     .fecho__arco). -->
+<section class="fecho" id="contato" data-fecho data-tom="claro" aria-labelledby="fecho-titulo">
+  <div class="fecho__conteudo">
+    <div class="fecho__texto revela">
+      <h2 class="fecho__titulo" id="fecho-titulo"><span class="linha"><span>Vamos desenhar</span></span><span class="linha"><span>a sua casa</span></span></h2>
+      <p class="fecho__p">Conte do terreno, da família e do prazo. A primeira conversa pode ser no escritório ou por vídeo.</p>
+      <div class="fecho__botoes">
+        <a class="botao botao--cheio" href="mailto:ola@nook.exemplo?subject=Agendar%20uma%20conversa"><span>Agendar uma conversa</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+        <a class="botao botao--linha" href="mailto:ola@nook.exemplo"><span>ola@nook.exemplo</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></a>
+      </div>
+    </div>
+    <div class="fecho__arco" aria-hidden="true"></div>
+  </div>
+</section>
+
+  </main>
+
+  <!-- Rodapé: colunas de links no preto e "nook" de ponta a ponta. Fica por cima do palco. -->
+<footer class="rodape">
+  <div class="rodape__topo">
+    <div class="rodape__marca">
+      <a class="rodape__logo" href="#projetos" aria-label="Nook, voltar ao início">
+        <svg viewBox="0 0 100 118" aria-hidden="true"><path d="M0 118V50A50 50 0 0 1 100 50V118Z"/></svg><span>nook</span>
+      </a>
+      <p>Arquitetura e interiores. Casas novas, reformas, interiores e paisagismo, do estudo do terreno à entrega das chaves.</p>
+    </div>
+    <nav class="rodape__col" aria-label="Seções">
+      <h3 class="rodape__rotulo">Escritório</h3>
+      <ul>
+        <li><a href="#projetos">Projetos</a></li>
+        <li><a href="#escritorio">Escritório</a></li>
+        <li><a href="#servicos">Serviços</a></li>
+        <li><a href="#processo">Processo</a></li>
+        <li><a href="#diario">Diário</a></li>
+      </ul>
+    </nav>
+    <div class="rodape__col">
+      <h3 class="rodape__rotulo">Contato</h3>
+      <ul>
+        <li><a href="mailto:ola@nook.exemplo">ola@nook.exemplo</a></li>
+        <li><a href="#contato">Agendar uma conversa</a></li>
+      </ul>
+    </div>
+    <div class="rodape__col">
+      <h3 class="rodape__rotulo">Redes</h3>
+      <ul>
+        <li><a href="#">Instagram</a></li>
+        <li><a href="#">Pinterest</a></li>
+        <li><a href="#">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="rodape__base"><span>© 2026 Nook Arquitetura</span><span>Projetos em todo o país</span></div>
+  <p class="rodape__nome" aria-hidden="true">nook</p>
+</footer>
+
+
+  <div class="pilula" aria-hidden="true">
+    <div class="pilula__corpo">
+      <div class="pilula__projeto"><img class="pilula__mini" alt="" width="64" height="44"><span class="pilula__nome"></span></div>
+      <div class="pilula__seta pilula__seta--ant"><svg viewBox="0 0 24 24"><path d="M20 12H5m6-7-7 7 7 7"/></svg><span>Projeto<br>anterior</span></div>
+      <div class="pilula__seta pilula__seta--prox"><span>Próximo<br>projeto</span><svg viewBox="0 0 24 24"><path d="M4 12h15m-6-7 7 7-7 7"/></svg></div>
+    </div>
+  </div>
+</body>
+</html>
